@@ -1,3 +1,4 @@
+using api.Projects;
 using Azure.Monitor.OpenTelemetry.Exporter;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Builder;
@@ -9,6 +10,9 @@ using OpenTelemetry;
 var builder = FunctionsApplication.CreateBuilder(args);
 
 builder.ConfigureFunctionsWebApplication();
+
+// One store for the whole process: it caches the parsed file after the first request.
+builder.Services.AddSingleton<IProjectStore>(_ => new JsonFileProjectStore(JsonFileProjectStore.DefaultPath));
 
 if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("APPLICATIONINSIGHTS_CONNECTION_STRING")))
 {

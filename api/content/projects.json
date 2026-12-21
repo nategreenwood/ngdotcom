@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "basslane",
+    "name": "BassLane",
+    "summary": "Turn any song into a bass practice session: AI bass separation, transcription or Guitar Pro tab import, scrolling tab and fretboard, Rocksmith cable scoring.",
+    "tags": ["Python", "Angular", "TypeScript", "Audio ML"],
+    "repoUrl": "https://github.com/nategreenwood/basslane"
+  },
+  {
+    "slug": "offline-ai-kit",
+    "name": "Offline AI Kit",
+    "summary": "Local AI with no internet: hardware tiers, model catalogue, pack-while-online and install-while-offline scripts.",
+    "tags": ["TypeScript", "Ollama", "Local inference"],
+    "repoUrl": "https://github.com/nategreenwood/offline-ai-kit"
+  },
+  {
+    "slug": "natestoolkit",
+    "name": "Nate's Toolkit",
+    "summary": "Combat HUD toolkit for WoW Forever: Retail-style spell alerts and button glows, buff reminders, unit frames with a drag-and-drop editor.",
+    "tags": ["Lua", "WoW addon"],
+    "repoUrl": "https://github.com/nategreenwood/natestoolkit"
+  },
+  {
+    "slug": "sipcheck",
+    "name": "SipCheck",
+    "summary": "WoW Forever addon that learns how much mana each mob costs you to kill and says Drink or OK before the next pull.",
+    "tags": ["Lua", "WoW addon"],
+    "repoUrl": "https://github.com/nategreenwood/sipcheck"
+  }
+]

@@ -1,23 +1,19 @@
-using Microsoft.Azure.Functions.Worker;
-using Microsoft.Extensions.Logging;
+using api.Projects;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Azure.Functions.Worker;
+using Microsoft.Extensions.Logging;
 
 namespace api;
 
-public class GetProjects
+/// <summary>GET /api/projects: the portfolio list, as JSON.</summary>
+public class GetProjects(IProjectStore store, ILogger<GetProjects> logger)
 {
-    private readonly ILogger<GetProjects> _logger;
-
-    public GetProjects(ILogger<GetProjects> logger)
-    {
-        _logger = logger;
-    }
-
     [Function("projects")]
-    public IActionResult Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post")] HttpRequest req)
+    public IActionResult Run([HttpTrigger(AuthorizationLevel.Anonymous, "get")] HttpRequest req)
     {
-        _logger.LogInformation("C# HTTP trigger function processed a request.");
-        return new OkObjectResult("Welcome to Azure Functions!");
+        var projects = store.GetAll();
+        logger.LogInformation("Returning {Count} projects.", projects.Count);
+        return new OkObjectResult(projects);
     }
 }

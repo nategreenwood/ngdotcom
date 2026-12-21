@@ -40,7 +40,7 @@ Logs go to `${TMPDIR:-/tmp}/personal-site-run/{func,ng,swa}.log`. You can overri
 The servers keep running after `start` returns. Run `stop` when you're done.
 
 **Visual check.** Use the built-in browser pane (`mcp__Claude_Browser__*`):
-navigate to `http://localhost:4280`, `find "Hello"` (finds the heading "Hello, ngdotcom" while the starter template is still in place), then take a `screenshot`. For the API, navigate to `http://localhost:4280/api/projects` and use `get_page_text`. It currently returns `Welcome to Azure Functions!`.
+navigate to `http://localhost:4280`, `find "Hello"` (finds the heading "Hello, ngdotcom" while the starter template is still in place), then take a `screenshot`. For the API, navigate to `http://localhost:4280/api/projects` and use `get_page_text`. It returns the JSON array from `api/content/projects.json`.
 
 ## Run (human path)
 
@@ -50,9 +50,10 @@ Run the same three servers yourself in three terminals: `func start --port 7071`
 
 ```bash
 cd client && npx ng test --watch=false   # Vitest: 1 file, 2 tests pass (~11s)
+dotnet test                              # from the repo root: api.Tests (xUnit), 10 tests pass
 ```
 
-Plain `ng test` starts in watch mode and never exits. The API has no tests yet.
+Plain `ng test` starts in watch mode and never exits.
 
 ## Gotchas
 
