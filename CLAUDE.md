@@ -4,7 +4,7 @@ Personal/professional website for nategreenwood.com (an apex/root domain, not a 
 
 ## Context
 - Full planning history: [docs/conversation-history.md](docs/conversation-history.md). Read it before starting work.
-- Status: scaffolding. `/client` exists (Angular 21, project name `ngdotcom`, SCSS, no SSR, Vitest). `/api` exists (.NET 10 isolated Functions, ASP.NET Core integration, one HTTP function `projects`).
+- Status: scaffolding. `/client` exists (Angular 21, project name `ngdotcom`, SCSS, no SSR, Vitest). `/api` exists (.NET 10 isolated Functions, ASP.NET Core integration, one HTTP function `projects` that serves `api/content/projects.json` as typed JSON). `/api.Tests` holds xUnit tests for it (`dotnet test` from the repo root).
 - Working style: the user does the work as a learning project; Claude guides, explains, and reviews.
 - Local toolchain: Node 24 LTS, .NET 10 SDK, Angular CLI 21, Functions Core Tools 4.15, SWA CLI 2.1.
 
